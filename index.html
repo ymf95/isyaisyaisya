@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Mario & Ucup - Retro Platformer</title>
+    <link rel="stylesheet" href="./style.css" />
+    <link rel="manifest" href="./manifest.webmanifest" />
+    <meta name="theme-color" content="#0b1020" />
+    <meta name="apple-mobile-web-app-capable" content="yes" />
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent" />
+  </head>
+  <body>
+    <div class="page">
+      <header class="topbar">
+        <div class="brand">Mario &amp; Ucup</div>
+        <div class="hint">Move: ← → / A D • Jump: Space / W / ↑ • Restart: R</div>
+      </header>
+
+      <main class="stage">
+        <canvas id="game" width="960" height="540" aria-label="Game canvas"></canvas>
+
+        <!-- Touch controls for phone -->
+        <div id="touchControls" class="touchControls" aria-hidden="true">
+          <button id="btnLeft" class="touchBtn touchBtn--dir" type="button">◀</button>
+          <button id="btnRight" class="touchBtn touchBtn--dir" type="button">▶</button>
+          <button id="btnJump" class="touchBtn touchBtn--jump" type="button">JUMP</button>
+        </div>
+
+        <!-- Intro name prompt (retro-ish overlay). -->
+        <div id="nameOverlay" class="overlay" role="dialog" aria-modal="true">
+          <div class="overlayCard">
+            <div class="overlayTitle">Enter your name:</div>
+            <form id="nameForm" class="overlayForm">
+              <input
+                id="nameInput"
+                class="overlayInput"
+                maxlength="16"
+                autocomplete="off"
+                spellcheck="false"
+                placeholder="Your name"
+              />
+              <button class="overlayBtn" type="submit">OK</button>
+            </form>
+            <div class="overlayHelp">Tip: press Enter.</div>
+          </div>
+        </div>
+      </main>
+
+      <footer class="footer">
+        Made with HTML5 Canvas • Retro pixel style (placeholder graphics drawn in code)
+      </footer>
+    </div>
+
+    <script defer src="./game.js"></script>
+  </body>
+</html>

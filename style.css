@@ -1,0 +1,232 @@
+:root {
+  --bg: #0b1020;
+  --card: #111a33;
+  --ink: #e9f1ff;
+  --muted: #a8b7d9;
+  --accent: #ffd54a;
+  --accent2: #5ff2a5;
+}
+
+@font-face {
+  /* Pixel-ish fallback: users likely have none; keep it safe. */
+  font-family: system-ui;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  background: radial-gradient(1200px 700px at 30% 10%, #1a2b66 0%, var(--bg) 60%, #050711 100%);
+  color: var(--ink);
+  font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", "Courier New",
+    monospace;
+  overscroll-behavior: none;
+}
+
+.page {
+  min-height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+}
+
+.topbar {
+  padding: 14px 16px;
+  display: flex;
+  gap: 12px;
+  align-items: baseline;
+  justify-content: space-between;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.25);
+  backdrop-filter: blur(8px);
+}
+
+.brand {
+  font-weight: 800;
+  letter-spacing: 0.5px;
+  color: var(--accent);
+  text-shadow: 0 2px 0 rgba(0, 0, 0, 0.35);
+}
+
+.hint {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.stage {
+  display: grid;
+  place-items: center;
+  padding: 18px;
+}
+
+canvas#game {
+  width: min(960px, calc(100vw - 36px));
+  aspect-ratio: 16 / 9;
+  height: auto;
+  border-radius: 14px;
+  border: 1px solid rgba(255, 255, 255, 0.12);
+  background: #7cc6ff;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  image-rendering: pixelated;
+  touch-action: none;
+}
+
+.footer {
+  padding: 10px 16px;
+  color: rgba(233, 241, 255, 0.75);
+  border-top: 1px solid rgba(255, 255, 255, 0.08);
+  background: rgba(0, 0, 0, 0.18);
+  font-size: 12px;
+  text-align: center;
+}
+
+/* Overlay name prompt */
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+}
+
+.overlayCard {
+  width: min(520px, calc(100vw - 36px));
+  border: 3px solid rgba(255, 255, 255, 0.85);
+  outline: 3px solid rgba(0, 0, 0, 0.65);
+  background: linear-gradient(180deg, rgba(17, 26, 51, 0.98), rgba(10, 15, 30, 0.98));
+  padding: 16px;
+  border-radius: 10px;
+  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.55);
+}
+
+.overlayTitle {
+  font-weight: 800;
+  letter-spacing: 0.4px;
+  margin-bottom: 12px;
+}
+
+.overlayForm {
+  display: flex;
+  gap: 10px;
+}
+
+.overlayInput {
+  flex: 1;
+  padding: 12px 12px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  outline: 2px solid rgba(0, 0, 0, 0.55);
+  background: rgba(255, 255, 255, 0.06);
+  color: var(--ink);
+  font: inherit;
+}
+
+.overlayInput::placeholder {
+  color: rgba(233, 241, 255, 0.5);
+}
+
+.overlayBtn {
+  padding: 12px 14px;
+  border-radius: 10px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  outline: 2px solid rgba(0, 0, 0, 0.55);
+  background: linear-gradient(180deg, rgba(255, 213, 74, 1), rgba(233, 165, 31, 1));
+  color: #2b1b00;
+  font-weight: 900;
+  cursor: pointer;
+}
+
+.overlayBtn:active {
+  transform: translateY(1px);
+}
+
+.overlayHelp {
+  margin-top: 10px;
+  color: rgba(233, 241, 255, 0.72);
+  font-size: 12px;
+}
+
+/* Make overlay work with centered canvas */
+.stage {
+  position: relative;
+}
+
+/* Touch controls (mobile) */
+.touchControls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none; /* buttons re-enable */
+  display: none;
+}
+
+.touchBtn {
+  pointer-events: auto;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+  touch-action: none;
+
+  border-radius: 14px;
+  border: 2px solid rgba(255, 255, 255, 0.75);
+  outline: 2px solid rgba(0, 0, 0, 0.55);
+  background: rgba(17, 26, 51, 0.65);
+  color: rgba(233, 241, 255, 0.95);
+  font: inherit;
+  font-weight: 900;
+  letter-spacing: 0.5px;
+}
+
+.touchBtn:active {
+  transform: translateY(1px);
+  background: rgba(17, 26, 51, 0.8);
+}
+
+.touchBtn--dir {
+  position: absolute;
+  bottom: 14px;
+  width: 64px;
+  height: 54px;
+}
+
+#btnLeft {
+  left: 18px;
+}
+
+#btnRight {
+  left: 92px;
+}
+
+.touchBtn--jump {
+  position: absolute;
+  right: 18px;
+  bottom: 14px;
+  width: 104px;
+  height: 54px;
+  background: rgba(255, 213, 74, 0.8);
+  color: #2b1b00;
+}
+
+/* Show touch UI on small screens / coarse pointer */
+@media (pointer: coarse), (max-width: 900px) {
+  .topbar {
+    padding: 10px 12px;
+  }
+  .stage {
+    padding: 10px;
+  }
+  canvas#game {
+    width: calc(100vw - 20px);
+    border-radius: 12px;
+  }
+  .hint {
+    display: none;
+  }
+  .touchControls {
+    display: block;
+  }
+}
